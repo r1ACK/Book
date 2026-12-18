@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ห้องสมุดออนไลน์</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>tailwind.config={theme:{extend:{fontFamily:{sans:['Prompt','sans-serif']},colors:{ink:'#18181F',pop:'#4B5BFF',pink:'#FF7EB6',sun:'#FFD83D',mint:'#6EE7B7',lilac:'#B9A7FF',paper:'#F1EFFF'}}}}</script>
+<style>
+  body{background-color:#F1EFFF;background-image:radial-gradient(#18181F22 1.2px,transparent 1.2px);background-size:18px 18px}
+  .card{background:#fff;border:2px solid #18181F;border-radius:14px;box-shadow:5px 5px 0 #18181F}
+  .btn,.btn-p,.btn-o,.btn-d{display:inline-flex;align-items:center;justify-content:center;border:2px solid #18181F;border-radius:10px;padding:.5rem 1rem;font-size:.875rem;font-weight:600;box-shadow:3px 3px 0 #18181F;transition:transform .1s,box-shadow .1s}
+  .btn:hover,.btn-p:hover,.btn-o:hover,.btn-d:hover{transform:translate(2px,2px);box-shadow:1px 1px 0 #18181F}
+  .btn:active,.btn-p:active,.btn-o:active,.btn-d:active{transform:translate(3px,3px);box-shadow:0 0 0 #18181F}
+  .btn:disabled,.btn-p:disabled,.btn-o:disabled,.btn-d:disabled{opacity:.45;box-shadow:none;transform:none;cursor:not-allowed}
+  .btn-p{background:#4B5BFF;color:#fff}
+  .btn-o{background:#fff}
+  .btn-d{background:#FF7EB6}
+  .inp{width:100%;border:2px solid #18181F;border-radius:10px;background:#fff;padding:.5rem .75rem;font-size:.9rem}
+  .inp:focus{outline:none;box-shadow:3px 3px 0 #4B5BFF}
+  .lbl{display:block;margin-bottom:.25rem;font-size:.85rem;font-weight:600}
+  .tag{display:inline-block;border:2px solid #18181F;border-radius:999px;padding:.05rem .65rem;font-size:.72rem;font-weight:600;transform:rotate(-2deg)}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body class="font-sans text-ink">
+<div id="app"></div>
+<div id="modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-ink/60 p-4"></div>
+<div id="toast" class="fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-lg px-4 py-2 text-sm text-white"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
