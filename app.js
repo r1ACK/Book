@@ -1,6 +1,6 @@
 // ===== ตั้งค่า Supabase (ใส่ค่าของโปรเจกต์ตัวเอง) =====
-const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
-const SUPABASE_KEY = 'YOUR-ANON-PUBLIC-KEY';
+const SUPABASE_URL = 'https://qfehghocwlctrtnzbtjb.supabase.co';
+const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmZWhnaG9jd2xjdHJ0bnpidGpiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1OTg2NDEsImV4cCI6MjExMzE3NDY0MX0.ojTmZkUM7V63938OEdFY-4zhGow0aygMi34VnSOfbO4';
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = s => document.querySelector(s);
