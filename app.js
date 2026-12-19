@@ -4,6 +4,16 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = s => document.querySelector(s);
+const wheel = x => `<g class="wh"><circle cx="${x}" cy="57" r="7" fill="#1f2735"/><circle cx="${x}" cy="57" r="2.5" fill="#F6C453"/><line x1="${x}" y1="50" x2="${x}" y2="64" stroke="#F6C453" stroke-width="1.5"/></g>`;
+const TRAIN = () => `<svg viewBox="0 0 330 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<rect x="0" y="16" width="120" height="34" rx="4" fill="#6B2748"/><rect x="0" y="32" width="120" height="4" fill="#F6C453"/>
+<g fill="#222A3A"><rect x="10" y="21" width="16" height="8" rx="1"/><rect x="34" y="21" width="16" height="8" rx="1"/><rect x="58" y="21" width="16" height="8" rx="1"/><rect x="82" y="21" width="16" height="8" rx="1"/></g>
+<rect x="120" y="40" width="8" height="3" fill="#1f2735"/>
+<rect x="126" y="12" width="190" height="38" rx="5" fill="#F29A2E"/><rect x="126" y="36" width="170" height="4" fill="#3FA9A3"/>
+<rect x="294" y="38" width="22" height="12" fill="#D94A45"/>
+<rect x="288" y="18" width="20" height="13" rx="2" fill="#222A3A"/><rect x="258" y="18" width="22" height="13" rx="2" fill="#222A3A"/>
+<circle cx="312" cy="24" r="3" fill="#FFF3C4"/><text x="180" y="30" font-size="11" fill="#1f2735" font-family="Special Elite">4044</text>
+${[18, 100, 150, 200, 250, 300].map(wheel).join('')}</svg>`;
 let user = JSON.parse(localStorage.getItem('lib_user') || 'null');
 let tab = 'books', books = [], q = '', flt = 'all', mode = 'login', role = 'member';
 
@@ -15,7 +25,7 @@ const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return 
 
 function toast(m, err) {
   const t = $('#toast');
-  t.textContent = m; t.className = `fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2 text-sm font-semibold text-white ${err ? 'bg-pink !text-ink border-2 border-ink' : 'bg-ink'}`;
+  t.textContent = m; t.className = `fixed bottom-16 left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2 text-sm font-semibold text-white ${err ? 'bg-pink !text-ink border-2 border-ink' : 'bg-ink'}`;
   setTimeout(() => t.classList.add('hidden'), 2500);
 }
 function showModal(h) { const m = $('#modal'); m.innerHTML = `<div class="card w-full max-w-md p-6">${h}</div>`; m.classList.replace('hidden', 'flex'); }
@@ -25,7 +35,8 @@ function closeModal() { $('#modal').classList.replace('flex', 'hidden'); }
 function authView() {
   const reg = mode === 'register';
   $('#app').innerHTML = `
-  <div class="flex min-h-screen items-center justify-center p-4">
+  <div class="flex min-h-screen flex-col items-center justify-center gap-6 p-4 pb-16">
+    <div class="w-full max-w-2xl"><div class="arrive w-72 max-w-[70%]">${TRAIN()}</div><div class="h-[3px] bg-white/50"></div></div>
     <form onsubmit="submitAuth(event)" class="ticket auth w-full max-w-2xl bg-paper">
       <div class="flex-1 space-y-3 p-6">
         <span class="sign inline-block">ห้องสมุดออนไลน์</span>
@@ -72,7 +83,7 @@ function render() {
   const tabs = admin ? [['books', 'จัดการหนังสือ'], ['loans', 'หนังสือที่ถูกยืม'], ['members', 'สมาชิก']] : [['books', 'รายการหนังสือ'], ['return', 'คืนหนังสือ'], ['history', 'ประวัติการยืม']];
   if (!tabs.some(t => t[0] === tab)) tab = 'books';
   $('#app').innerHTML = `
-  <header class="border-b-4 border-double border-paper/50 bg-[#0f2a23] text-paper">
+  <header class="hdr text-paper">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <span class="sign">ห้องสมุดออนไลน์</span>
       <div class="flex items-center gap-3 text-sm"><span class="hidden sm:inline">${esc(user.name)}${admin ? ' (ผู้ดูแล)' : ''}</span>
@@ -82,7 +93,7 @@ function render() {
   <nav class="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 pt-4">
     ${tabs.map(([k, t]) => `<button onclick="tab='${k}';render()" class="whitespace-nowrap rounded border-2 px-4 py-1.5 text-sm font-bold ${tab === k ? 'border-paper bg-paper text-ink' : 'border-paper/40 text-paper/80 hover:bg-paper/10'}">${t}</button>`).join('')}
   </nav>
-  <main id="content" class="mx-auto max-w-5xl p-4"></main>`;
+  <main id="content" class="mx-auto max-w-5xl p-4 pb-24"></main>`;
   view();
 }
 async function view() {
@@ -144,15 +155,15 @@ const views = {
 
 // ===== รายการหนังสือ / ยืม =====
 const COV = ['bg-pop text-white', 'bg-pink', 'bg-sun', 'bg-mint', 'bg-lilac'];
-const TK = ['#F4ECD8', '#D6E6F0', '#F5D8CC', '#DCE9CD'];
+const TK = ['#FAF3E3', '#C6E6E2', '#F8DDB0', '#EBCAD6'];
 function drawBooks() {
   const admin = user.role === 'admin', k = q.trim().toLowerCase();
   const list = books.filter(b => (flt === 'all' || b.status === flt) && (!k || [b.title, b.author, b.category].some(x => (x || '').toLowerCase().includes(k))));
-  $('#list').innerHTML = list.length ? list.map(b => {
+  $('#list').innerHTML = list.length ? list.map((b, i) => {
     const ok = b.status === 'available';
     const img = b.cover_url ? `<img src="${esc(b.cover_url)}" alt="" class="h-24 w-[4.2rem] shrink-0 border-2 border-ink object-cover">`
       : `<div class="flex h-24 w-[4.2rem] shrink-0 items-center justify-center border-2 border-ink bg-white/50 text-2xl font-bold">${esc([...b.title][0])}</div>`;
-    return `<div class="ticket" style="background:${TK[b.id % 4]}">
+    return `<div class="ticket rise" style="background:${TK[b.id % 4]};animation-delay:${i * 40}ms">
       <div class="flex min-w-0 flex-1 gap-3 p-4">${img}
         <div class="min-w-0"><p class="text-[11px] text-ink/60">NO.${String(b.id).padStart(4, '0')}</p>
         <h3 class="line-clamp-2 font-bold leading-snug">${esc(b.title)}</h3><p class="text-sm">${esc(b.author)}</p><p class="text-xs text-ink/60">หมวด: ${esc(b.category)}</p></div>
@@ -236,4 +247,5 @@ async function doDel(id) {
   closeModal(); toast('ลบหนังสือแล้ว'); view();
 }
 
+$('#track').innerHTML = TRAIN();
 render();
