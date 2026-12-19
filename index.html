@@ -39,14 +39,19 @@
   [data-theme=light] .theme .knob{transform:translateX(44px);background:#F29A2E;border:2px solid #1f2735}
   [data-theme=light] .tl-d,:root:not([data-theme=light]) .tl-l{display:none}
   .hdr{background:#6B2748;box-shadow:0 4px 0 #F6C453,0 8px 0 #3FA9A3;position:relative}
-  .ticket{transition:transform .15s}.ticket:hover{transform:translateY(-3px) rotate(-.4deg)}
+  .ticket{transition:transform .15s,box-shadow .15s}
+  .ticket:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--sh),0 0 0 3px #F29A2E}
+  .ticket:active{transform:translateY(0);box-shadow:0 2px 0 var(--sh),0 0 0 3px #F29A2E}
+  .btn-p:hover:not(:disabled),.btn-o:hover:not(:disabled),.btn-d:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 4px 0 #1f2735}
+  .btn-o:hover:not(:disabled){background:#F6C453}
+  button:focus-visible,a:focus-visible{outline:3px solid #F29A2E;outline-offset:2px}
   #track{background:linear-gradient(to top,var(--strip) 0 18px,transparent 18px)}
   #track::before{content:"";position:absolute;left:0;right:0;bottom:10px;height:3px;background:var(--rail)}
   #track::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--slp) 0 10px,transparent 10px 24px)}
   #track svg{position:absolute;bottom:9px;left:0;width:360px;overflow:visible;animation:drive 24s linear infinite}
   .wh{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
   .arrive svg{width:100%;height:auto;display:block}.arrive{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1) both}
-  .rise{animation:rise .4s both}
+  .rise{animation:rise .4s backwards}
   .arrive svg{overflow:visible}
   .smoke{fill:var(--smoke);opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 8s ease-out infinite}
   @keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.4)}6%{opacity:.85}38%{opacity:0;transform:translate(-34px,-64px) scale(2.4)}100%{opacity:0;transform:translate(-34px,-64px) scale(2.4)}}
