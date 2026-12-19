@@ -15,6 +15,7 @@ create table books (
   title text not null,
   author text not null,
   category text default 'ทั่วไป',
+  cover_url text,
   status text not null default 'available' check (status in ('available','borrowed')),
   created_at timestamptz default now()
 );
@@ -46,3 +47,8 @@ insert into books (title, author, category) values
 ('ประวัติศาสตร์ไทย','นภา รัตนกุล','ประวัติศาสตร์'),
 ('เศรษฐศาสตร์พอเพียง','ธีระ วงศ์ทอง','เศรษฐศาสตร์'),
 ('ภาษาอังกฤษเพื่อการสื่อสาร','Jane Smith','ภาษา');
+
+-- สิทธิ์ให้เว็บ (anon key) เข้าถึงตารางได้ ถ้าขาดจะขึ้น "permission denied for table ..."
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on all tables in schema public to anon, authenticated;
+grant usage, select on all sequences in schema public to anon, authenticated;

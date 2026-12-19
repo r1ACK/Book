@@ -1,6 +1,6 @@
 // ===== ตั้งค่า Supabase (ใส่ค่าของโปรเจกต์ตัวเอง) =====
-const SUPABASE_URL = 'https://qfehghocwlctrtnzbtjb.supabase.co';
-const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFmZWhnaG9jd2xjdHJ0bnpidGpiIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1OTg2NDEsImV4cCI6MjExMzE3NDY0MX0.ojTmZkUM7V63938OEdFY-4zhGow0aygMi34VnSOfbO4';
+const SUPABASE_URL = 'https://YOUR-PROJECT.supabase.co';
+const SUPABASE_KEY = 'YOUR-ANON-PUBLIC-KEY';
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = s => document.querySelector(s);
@@ -24,22 +24,19 @@ function closeModal() { $('#modal').classList.replace('flex', 'hidden'); }
 // ===== เข้าสู่ระบบ / สมัครสมาชิก =====
 function authView() {
   const reg = mode === 'register';
-  const seg = (v, t) => `<button type="button" onclick="role='${v}';mode='login';render()" class="flex-1 rounded-lg border-2 border-ink py-1.5 text-sm font-semibold ${role === v ? 'bg-ink text-white' : 'bg-white'}">${t}</button>`;
   $('#app').innerHTML = `
-  <div class="mx-auto flex min-h-screen max-w-4xl flex-col items-center justify-center gap-10 p-5 md:flex-row">
-    <div class="md:w-1/2">
-      <h1 class="text-6xl font-extrabold leading-[1.1] sm:text-7xl">ยืมเลย<br>คืนด้วย<br>นะ</h1>
-      <p class="mt-5 max-w-xs text-ink/70">หาหนังสือ กดยืม แล้วเช็กประวัติของตัวเองได้ในที่เดียว</p>
-      <div class="card mt-6 inline-block -rotate-3 bg-sun px-4 py-2 text-sm font-semibold">ยืมได้ครั้งละ 14 วัน</div>
-    </div>
-    <form onsubmit="submitAuth(event)" class="card w-full space-y-4 p-6 md:w-1/2">
-      <div class="flex gap-2">${seg('member', 'สมาชิก')}${seg('admin', 'ผู้ดูแลระบบ')}</div>
-      <h2 class="text-xl font-extrabold">${reg ? 'สมัครสมาชิกใหม่' : 'เข้าห้องสมุด'}</h2>
-      ${reg ? '<div><label class="lbl">ชื่อ-นามสกุล</label><input name="full_name" class="inp" required></div>' : ''}
-      <div><label class="lbl">ชื่อผู้ใช้</label><input name="username" class="inp" required minlength="3"></div>
-      <div><label class="lbl">รหัสผ่าน</label><input name="password" type="password" class="inp" required minlength="6"></div>
-      <button class="btn-p w-full">${reg ? 'สมัครเลย' : 'เข้าสู่ระบบ'}</button>
-      ${role === 'member' ? `<p class="text-center text-sm">${reg ? 'มีบัญชีแล้ว?' : 'ยังไม่มีบัญชี?'} <a href="#" class="font-bold underline decoration-pink decoration-4 underline-offset-2" onclick="mode='${reg ? 'login' : 'register'}';render();return false">${reg ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก'}</a></p>` : ''}
+  <div class="flex min-h-screen items-center justify-center p-4">
+    <form onsubmit="submitAuth(event)" class="ticket auth w-full max-w-2xl bg-paper">
+      <div class="flex-1 space-y-3 p-6">
+        <span class="sign inline-block">ห้องสมุดออนไลน์</span>
+        <h2 class="pt-1 text-lg font-bold">${reg ? 'ออกตั๋วสมาชิกใหม่' : 'แสดงตั๋วเพื่อเข้าระบบ'}</h2>
+        ${reg ? '<div><label class="lbl">ชื่อ-นามสกุล</label><input name="full_name" class="inp" required></div>' : ''}
+        <div><label class="lbl">ชื่อผู้ใช้</label><input name="username" class="inp" required minlength="3"></div>
+        <div><label class="lbl">รหัสผ่าน</label><input name="password" type="password" class="inp" required minlength="6"></div>
+        <button class="btn-p w-full">${reg ? 'สมัครสมาชิก' : 'เข้าสู่ระบบ'}</button>
+        <p class="text-center text-sm">${reg ? 'มีบัญชีแล้ว?' : 'ยังไม่มีบัญชี?'} <a href="#" class="font-bold underline" onclick="mode='${reg ? 'login' : 'register'}';render();return false">${reg ? 'เข้าสู่ระบบ' : 'สมัครสมาชิก'}</a></p>
+      </div>
+      <div class="tk-stub hidden sm:flex"><span class="stamp ok mt-3">ยืมได้ 14 วัน</span><div class="bars"></div></div>
     </form>
   </div>`;
 }
@@ -53,10 +50,16 @@ async function submitAuth(e) {
       if (error) return toast(error.code === '23505' ? 'ชื่อผู้ใช้นี้ถูกใช้แล้ว' : error.message, true);
       toast('สมัครสมาชิกสำเร็จ กรุณาเข้าสู่ระบบ'); mode = 'login'; return render();
     }
-    const { data, error } = await db.from(role === 'admin' ? 'admins' : 'members').select('*').eq('username', f.username.trim()).maybeSingle();
-    if (error) return toast(error.message, true);
+    const a = await db.from('admins').select('*').eq('username', f.username.trim()).maybeSingle();
+    if (a.error) return toast(a.error.message, true);
+    let data = a.data, who = 'admin';
+    if (!data) {
+      const m = await db.from('members').select('*').eq('username', f.username.trim()).maybeSingle();
+      if (m.error) return toast(m.error.message, true);
+      data = m.data; who = 'member';
+    }
     if (!data || data.password_hash !== hash) return toast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง', true);
-    user = { id: data.id, name: data.full_name || 'ผู้ดูแลระบบ', role }; tab = 'books';
+    user = { id: data.id, name: data.full_name || 'ผู้ดูแลระบบ', role: who }; tab = 'books';
     localStorage.setItem('lib_user', JSON.stringify(user)); render();
   } catch (err) { toast(err.message, true); }
 }
@@ -69,22 +72,22 @@ function render() {
   const tabs = admin ? [['books', 'จัดการหนังสือ'], ['loans', 'หนังสือที่ถูกยืม'], ['members', 'สมาชิก']] : [['books', 'รายการหนังสือ'], ['return', 'คืนหนังสือ'], ['history', 'ประวัติการยืม']];
   if (!tabs.some(t => t[0] === tab)) tab = 'books';
   $('#app').innerHTML = `
-  <header class="border-b-2 border-ink bg-white">
+  <header class="border-b-4 border-double border-paper/50 bg-[#0f2a23] text-paper">
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
-      <span class="-rotate-1 border-2 border-ink bg-pop px-3 py-1 text-lg font-extrabold text-white" style="box-shadow:3px 3px 0 #18181F">ห้องสมุดออนไลน์</span>
-      <div class="flex items-center gap-3 text-sm"><span class="hidden font-semibold sm:inline">${esc(user.name)}${admin ? ' (ผู้ดูแล)' : ''}</span>
-      <button onclick="logout()" class="btn-o">ออกจากระบบ</button></div>
+      <span class="sign">ห้องสมุดออนไลน์</span>
+      <div class="flex items-center gap-3 text-sm"><span class="hidden sm:inline">${esc(user.name)}${admin ? ' (ผู้ดูแล)' : ''}</span>
+      <button onclick="logout()" class="btn-o text-ink">ออกจากระบบ</button></div>
     </div>
   </header>
   <nav class="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 pt-4">
-    ${tabs.map(([k, t]) => `<button onclick="tab='${k}';render()" class="whitespace-nowrap rounded-full border-2 border-ink px-4 py-1.5 text-sm font-semibold ${tab === k ? 'bg-ink text-white' : 'bg-white hover:bg-sun'}">${t}</button>`).join('')}
+    ${tabs.map(([k, t]) => `<button onclick="tab='${k}';render()" class="whitespace-nowrap rounded border-2 px-4 py-1.5 text-sm font-bold ${tab === k ? 'border-paper bg-paper text-ink' : 'border-paper/40 text-paper/80 hover:bg-paper/10'}">${t}</button>`).join('')}
   </nav>
   <main id="content" class="mx-auto max-w-5xl p-4"></main>`;
   view();
 }
 async function view() {
   const c = $('#content');
-  c.innerHTML = '<p class="py-10 text-center text-ink/60">กำลังโหลด...</p>';
+  c.innerHTML = '<p class="py-10 text-center text-white/70">กำลังโหลด...</p>';
   try { c.innerHTML = await views[tab](); if (tab === 'books') drawBooks(); }
   catch (e) { c.innerHTML = `<p class="rounded bg-red-50 p-4 text-red-700">${esc(e.message)}</p>`; }
 }
@@ -141,23 +144,25 @@ const views = {
 
 // ===== รายการหนังสือ / ยืม =====
 const COV = ['bg-pop text-white', 'bg-pink', 'bg-sun', 'bg-mint', 'bg-lilac'];
+const TK = ['#F4ECD8', '#D6E6F0', '#F5D8CC', '#DCE9CD'];
 function drawBooks() {
   const admin = user.role === 'admin', k = q.trim().toLowerCase();
   const list = books.filter(b => (flt === 'all' || b.status === flt) && (!k || [b.title, b.author, b.category].some(x => (x || '').toLowerCase().includes(k))));
   $('#list').innerHTML = list.length ? list.map(b => {
     const ok = b.status === 'available';
-    return `<div class="card flex flex-col overflow-hidden">
-      <div class="${COV[b.id % 5]} flex h-32 flex-col justify-between border-b-2 border-ink p-4">
-        <span class="tag self-start bg-white text-ink">${esc(b.category)}</span>
-        <h3 class="line-clamp-2 text-lg font-extrabold leading-snug">${esc(b.title)}</h3>
+    const img = b.cover_url ? `<img src="${esc(b.cover_url)}" alt="" class="h-24 w-[4.2rem] shrink-0 border-2 border-ink object-cover">`
+      : `<div class="flex h-24 w-[4.2rem] shrink-0 items-center justify-center border-2 border-ink bg-white/50 text-2xl font-bold">${esc([...b.title][0])}</div>`;
+    return `<div class="ticket" style="background:${TK[b.id % 4]}">
+      <div class="flex min-w-0 flex-1 gap-3 p-4">${img}
+        <div class="min-w-0"><p class="text-[11px] text-ink/60">NO.${String(b.id).padStart(4, '0')}</p>
+        <h3 class="line-clamp-2 font-bold leading-snug">${esc(b.title)}</h3><p class="text-sm">${esc(b.author)}</p><p class="text-xs text-ink/60">หมวด: ${esc(b.category)}</p></div>
       </div>
-      <div class="flex flex-1 flex-col justify-between gap-3 p-4">
-        <div class="flex items-center justify-between gap-2"><p class="text-sm text-ink/70">${esc(b.author)}</p><span class="tag shrink-0 ${ok ? 'bg-mint' : 'bg-pink'}">${ok ? 'ว่าง' : 'ถูกยืมแล้ว'}</span></div>
-        <div class="flex gap-2">${admin
-          ? `<button class="btn-o flex-1" onclick="bookForm(${b.id})">แก้ไข</button><button class="btn-d" onclick="delBook(${b.id})">ลบ</button>`
-          : `<button class="btn-p w-full" ${ok ? '' : 'disabled'} onclick="borrowForm(${b.id})">${ok ? 'ยืมเล่มนี้' : 'ยังไม่ว่าง'}</button>`}</div>
+      <div class="tk-stub"><span class="stamp ${ok ? 'ok' : 'no'}">${ok ? 'ว่าง' : 'ถูกยืม'}</span>
+        <div class="flex w-full flex-col gap-1.5">${admin
+          ? `<button class="btn-o !px-2 !py-1" onclick="bookForm(${b.id})">แก้ไข</button><button class="btn-d !px-2 !py-1" onclick="delBook(${b.id})">ลบ</button>`
+          : `<button class="btn-p !px-2" ${ok ? '' : 'disabled'} onclick="borrowForm(${b.id})">${ok ? 'ยืมเล่มนี้' : 'ไม่ว่าง'}</button>`}</div>
       </div></div>`;
-  }).join('') : '<p class="col-span-full py-10 text-center text-ink/60">ไม่เจอเล่มที่ค้นหา ลองพิมพ์คำอื่นดู</p>';
+  }).join('') : '<p class="col-span-full py-10 text-center text-white/70">ไม่เจอเล่มที่ค้นหา ลองพิมพ์คำอื่นดู</p>';
 }
 function borrowForm(id) {
   const b = books.find(x => x.id === id);
@@ -183,29 +188,52 @@ async function returnBook(borrowId, bookId) {
   toast('คืนหนังสือเรียบร้อย'); view();
 }
 
-// ===== ผู้ดูแล: เพิ่ม/แก้ไข/ลบหนังสือ =====
+// ===== ผู้ดูแล: เพิ่ม/แก้ไข/ลบหนังสือ (CRUD) =====
+let coverData = null;
 function bookForm(id) {
   const b = books.find(x => x.id === id) || {};
+  coverData = b.cover_url || null;
   showModal(`<h3 class="mb-4 text-lg font-bold">${id ? 'แก้ไขหนังสือ' : 'เพิ่มหนังสือ'}</h3>
   <form onsubmit="saveBook(event,${id || 0})" class="space-y-3">
     <div><label class="lbl">ชื่อหนังสือ</label><input name="title" class="inp" required value="${esc(b.title)}"></div>
     <div><label class="lbl">ผู้แต่ง</label><input name="author" class="inp" required value="${esc(b.author)}"></div>
     <div><label class="lbl">หมวดหมู่</label><input name="category" class="inp" value="${esc(b.category || 'ทั่วไป')}"></div>
+    <div><label class="lbl">รูปปก</label>
+      <div class="flex items-center gap-3"><img id="prev" src="${esc(coverData || '')}" alt="" class="h-20 w-14 border-2 border-ink object-cover ${coverData ? '' : 'hidden'}">
+      <div class="space-y-1"><input type="file" accept="image/*" onchange="pickCover(this)" class="text-xs">
+      <button type="button" class="text-xs underline" onclick="coverData=null;$('#prev').classList.add('hidden')">ลบรูป</button></div></div></div>
     <div class="flex justify-end gap-2 pt-2"><button type="button" class="btn-o" onclick="closeModal()">ยกเลิก</button><button class="btn-p">บันทึก</button></div>
   </form>`);
 }
+function pickCover(inp) {
+  const f = inp.files[0]; if (!f) return;
+  const img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 320 / img.width), c = document.createElement('canvas');
+    c.width = img.width * k; c.height = img.height * k;
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    coverData = c.toDataURL('image/jpeg', .7);
+    $('#prev').src = coverData; $('#prev').classList.remove('hidden'); URL.revokeObjectURL(img.src);
+  };
+  img.src = URL.createObjectURL(f);
+}
 async function saveBook(e, id) {
   e.preventDefault();
-  const f = Object.fromEntries(new FormData(e.target));
+  const f = { ...Object.fromEntries(new FormData(e.target)), cover_url: coverData };
   const { error } = id ? await db.from('books').update(f).eq('id', id) : await db.from('books').insert(f);
   if (error) return toast(error.message, true);
   closeModal(); toast(id ? 'แก้ไขข้อมูลแล้ว' : 'เพิ่มหนังสือแล้ว'); view();
 }
-async function delBook(id) {
-  if (!confirm('ต้องการลบหนังสือเล่มนี้ใช่หรือไม่? ประวัติการยืมของเล่มนี้จะถูกลบด้วย')) return;
+function delBook(id) {
+  const b = books.find(x => x.id === id);
+  if (b.status === 'borrowed') return toast('เล่มนี้ถูกยืมอยู่ ลบไม่ได้', true);
+  showModal(`<h3 class="mb-2 text-lg font-bold">ลบหนังสือ</h3><p class="mb-5 text-sm">ต้องการลบ "${esc(b.title)}" ใช่หรือไม่ ประวัติการยืมของเล่มนี้จะหายไปด้วย</p>
+  <div class="flex justify-end gap-2"><button class="btn-o" onclick="closeModal()">ยกเลิก</button><button class="btn-d" onclick="doDel(${id})">ลบเลย</button></div>`);
+}
+async function doDel(id) {
   const { error } = await db.from('books').delete().eq('id', id);
   if (error) return toast(error.message, true);
-  toast('ลบหนังสือแล้ว'); view();
+  closeModal(); toast('ลบหนังสือแล้ว'); view();
 }
 
 render();
