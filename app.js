@@ -4,16 +4,33 @@ const SUPABASE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZ
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = s => document.querySelector(s);
-const wheel = x => `<g class="wh"><circle cx="${x}" cy="57" r="7" fill="#1f2735"/><circle cx="${x}" cy="57" r="2.5" fill="#F6C453"/><line x1="${x}" y1="50" x2="${x}" y2="64" stroke="#F6C453" stroke-width="1.5"/></g>`;
-const TRAIN = () => `<svg viewBox="0 0 330 68" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-<rect x="0" y="16" width="120" height="34" rx="4" fill="#6B2748"/><rect x="0" y="32" width="120" height="4" fill="#F6C453"/>
-<g fill="#222A3A"><rect x="10" y="21" width="16" height="8" rx="1"/><rect x="34" y="21" width="16" height="8" rx="1"/><rect x="58" y="21" width="16" height="8" rx="1"/><rect x="82" y="21" width="16" height="8" rx="1"/></g>
-<rect x="120" y="40" width="8" height="3" fill="#1f2735"/>
-<rect x="126" y="12" width="190" height="38" rx="5" fill="#F29A2E"/><rect x="126" y="36" width="170" height="4" fill="#3FA9A3"/>
-<rect x="294" y="38" width="22" height="12" fill="#D94A45"/>
-<rect x="288" y="18" width="20" height="13" rx="2" fill="#222A3A"/><rect x="258" y="18" width="22" height="13" rx="2" fill="#222A3A"/>
-<circle cx="312" cy="24" r="3" fill="#FFF3C4"/><text x="180" y="30" font-size="11" fill="#1f2735" font-family="Special Elite">4044</text>
-${[18, 100, 150, 200, 250, 300].map(wheel).join('')}</svg>`;
+const wheel = x => `<g class="wh"><circle cx="${x}" cy="94" r="9" fill="#1f2735"/><circle cx="${x}" cy="94" r="6" fill="none" stroke="#F6C453" stroke-width="1.2"/><line x1="${x - 6}" y1="94" x2="${x + 6}" y2="94" stroke="#F6C453" stroke-width="1.4"/><line x1="${x}" y1="88" x2="${x}" y2="100" stroke="#F6C453" stroke-width="1.4"/><circle cx="${x}" cy="94" r="2" fill="#F6C453"/></g>`;
+const TRAIN = () => `<svg viewBox="0 0 460 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<!-- ตู้โดยสาร -->
+<rect x="0" y="30" width="150" height="56" rx="6" fill="#6B2748"/><rect x="0" y="26" width="150" height="7" rx="3" fill="#4d1c35"/>
+<rect x="0" y="62" width="150" height="6" fill="#F6C453"/><rect x="0" y="70" width="150" height="3" fill="#3FA9A3"/>
+${[0, 1, 2, 3, 4].map(i => `<rect x="${10 + i * 28}" y="38" width="20" height="16" rx="3" fill="#8FD3CC"/><path d="M${10 + i * 28} 54l8-16h5l-8 16z" fill="#fff" opacity=".35"/>`).join('')}
+<rect x="148" y="74" width="14" height="5" fill="#1f2735"/>
+<!-- หัวรถจักร -->
+<rect x="160" y="34" width="272" height="52" rx="6" fill="#F29A2E"/>
+<rect x="170" y="24" width="196" height="14" rx="5" fill="#E08A1E"/>
+${[0, 1, 2].map(i => `<rect x="${190 + i * 50}" y="19" width="30" height="6" rx="2" fill="#1f2735"/>`).join('')}
+${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${196 + i * 24}" y="40" width="14" height="14" rx="2" fill="#D9821C"/>`).join('')}
+<rect x="160" y="56" width="272" height="5" fill="#3FA9A3"/><rect x="160" y="62" width="272" height="3" fill="#F6C453"/>
+<text x="190" y="80" font-size="14" letter-spacing="3" fill="#1f2735" font-family="Special Elite">IT SPTC</text>
+<!-- ห้องคนขับ -->
+<rect x="364" y="14" width="72" height="10" rx="4" fill="#E08A1E"/><rect x="368" y="22" width="64" height="64" rx="8" fill="#F29A2E"/>
+<rect x="374" y="30" width="18" height="22" rx="3" fill="#222A3A"/><rect x="398" y="30" width="28" height="22" rx="4" fill="#222A3A"/>
+<path d="M402 52l8-22h6l-8 22z" fill="#fff" opacity=".25"/>
+<rect x="368" y="56" width="64" height="5" fill="#3FA9A3"/><rect x="368" y="62" width="64" height="3" fill="#F6C453"/>
+<!-- ปะทะหน้า -->
+<rect x="402" y="66" width="38" height="20" rx="3" fill="#D94A45"/>
+${[0, 1, 2, 3].map(i => `<rect x="${408 + i * 8}" y="70" width="3" height="12" fill="#8f2824"/>`).join('')}
+<rect x="398" y="84" width="46" height="6" rx="2" fill="#C23B37"/>
+<circle cx="436" cy="40" r="9" fill="#FFF3C4" opacity=".3"/><circle cx="436" cy="40" r="5" fill="#FFF3C4"/>
+<!-- ช่วงล่าง -->
+<rect x="12" y="84" width="428" height="8" rx="2" fill="#1f2735"/><rect x="220" y="90" width="90" height="8" rx="4" fill="#2d3646"/>
+${[34, 116, 190, 226, 262, 340, 376, 412].map(wheel).join('')}</svg>`;
 let user = JSON.parse(localStorage.getItem('lib_user') || 'null');
 let tab = 'books', books = [], q = '', flt = 'all', mode = 'login', role = 'member';
 
@@ -36,7 +53,7 @@ function authView() {
   const reg = mode === 'register';
   $('#app').innerHTML = `
   <div class="flex min-h-screen flex-col items-center justify-center gap-6 p-4 pb-16">
-    <div class="w-full max-w-2xl"><div class="arrive w-72 max-w-[70%]">${TRAIN()}</div><div class="h-[3px] bg-white/50"></div></div>
+    <div class="w-full max-w-2xl"><div class="arrive w-[26rem] max-w-[92%]">${TRAIN()}</div><div class="-mt-1 h-[3px] bg-white/50"></div></div>
     <form onsubmit="submitAuth(event)" class="ticket auth w-full max-w-2xl bg-paper">
       <div class="flex-1 space-y-3 p-6">
         <span class="sign inline-block">ห้องสมุดออนไลน์</span>
