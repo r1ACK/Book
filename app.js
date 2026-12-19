@@ -48,14 +48,16 @@ function toggleTheme() {
   try { localStorage.setItem('lib_theme', t); } catch (e) {}
 }
 const themeBtn = () => `<button onclick="toggleTheme()" class="theme" aria-label="สลับธีมมืด/สว่าง" title="สลับธีม"><span class="knob"></span><span class="tl tl-d">มืด</span><span class="tl tl-l">สว่าง</span></button>`;
-// ตอนเข้าสู่ระบบ: จอถูกคลุม รถไฟวิ่งผ่านและลากหน้าถัดไปออกมา
+// หน้าโหลดหลังเข้าสู่ระบบ: รถไฟแล่นผ่านจอประมาณ 5 วินาที พร้อมแถบโหลด
 function trainGo() {
   const g = document.createElement('div');
   g.id = 'go';
-  g.innerHTML = `<div class="go-bg"><div class="go-rail"></div><p class="go-txt">กำลังพาไปห้องสมุด</p></div><div class="go-train">${TRAIN()}</div>`;
+  g.innerHTML = `<div class="go-bg"><div class="go-rail"></div><p class="go-txt">กำลังโหลดห้องสมุด <b id="pct">0%</b></p><div class="go-bar"><i></i></div></div><div class="go-train">${TRAIN()}</div>`;
   document.body.appendChild(g);
+  const t0 = Date.now() + 300, pct = g.querySelector('#pct');
+  const tick = setInterval(() => { pct.textContent = Math.round(Math.max(0, Math.min(1, (Date.now() - t0) / 5000)) * 100) + '%'; }, 100);
   setTimeout(render, 350);
-  setTimeout(() => g.remove(), 3100);
+  setTimeout(() => { clearInterval(tick); g.remove(); }, 5700);
 }
 function toast(m, err) {
   const t = $('#toast');
