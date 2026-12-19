@@ -6,12 +6,15 @@
 <title>ห้องสมุดออนไลน์</title>
 <link href="https://fonts.googleapis.com/css2?family=Pridi:wght@400;500;700&family=Special+Elite&display=swap" rel="stylesheet">
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('lib_theme')||'dark'}catch(e){document.documentElement.dataset.theme='dark'}</script>
 <script>tailwind.config={theme:{extend:{fontFamily:{sans:['"Special Elite"','Pridi','serif']},colors:{ink:'#1c2733',pop:'#F29A2E',pink:'#E8837A',sun:'#F6C453',mint:'#8FD3CC',lilac:'#C98BA6',paper:'#FAF3E3'}}}}</script>
 <style>
-  body{background:#222A3A;color:#1c2733}
-  .card{background:#FAF3E3;border:2px solid #1c2733;border-radius:6px;box-shadow:0 4px 0 #141a26}
-  .ticket{--stub:112px;position:relative;display:flex;border-radius:6px;box-shadow:0 4px 0 #141a26;color:#1c2733}
-  .ticket::before,.ticket::after{content:"";position:absolute;right:calc(var(--stub) - 9px);width:18px;height:18px;border-radius:50%;background:#222A3A}
+  :root{--bg:#222A3A;--muted:rgba(255,255,255,.7);--tb:rgba(250,243,227,.4);--tc:rgba(250,243,227,.85);--ton-bg:#FAF3E3;--ton-c:#1f2735;--strip:#1a2030;--rail:#aab2c0;--slp:#4a5468;--smoke:#d3d9e4;--sh:#141a26}
+  [data-theme=light]{--bg:#DCE7EE;--muted:rgba(31,39,53,.7);--tb:rgba(31,39,53,.35);--tc:#1f2735;--ton-bg:#1f2735;--ton-c:#FAF3E3;--strip:#8d99a8;--rail:#2f3a4c;--slp:#6b7787;--smoke:#8a97a8;--sh:#8f9db0}
+  body{transition:background .3s;background:var(--bg);color:#1c2733}
+  .card{background:#FAF3E3;border:2px solid #1c2733;border-radius:6px;box-shadow:0 4px 0 var(--sh)}
+  .ticket{--stub:112px;position:relative;display:flex;border-radius:6px;box-shadow:0 4px 0 var(--sh);color:#1c2733}
+  .ticket::before,.ticket::after{content:"";position:absolute;right:calc(var(--stub) - 9px);width:18px;height:18px;border-radius:50%;background:var(--bg)}
   .ticket::before{top:-9px}.ticket::after{bottom:-9px}
   .tk-stub{width:var(--stub);flex-shrink:0;border-left:2px dashed #1c273388;padding:.75rem .5rem;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:.5rem}
   .stamp{border:2px solid;border-radius:4px;padding:0 .5rem;font-weight:700;font-size:.85rem;transform:rotate(-7deg);white-space:nowrap}
@@ -27,23 +30,31 @@
   .lbl{display:block;margin-bottom:.2rem;font-size:.8rem;font-weight:700}
   .tag{display:inline-block;border:1.5px solid #1c2733;border-radius:3px;padding:0 .5rem;font-size:.72rem;font-weight:700}
   @media (max-width:640px){.ticket.auth::before,.ticket.auth::after{display:none}}
+  .muted{color:var(--muted)}.rail-line{background:var(--rail)}
+  .tabb{border-color:var(--tb);color:var(--tc);transition:background .15s}.tabb:hover{background:var(--tb)}
+  .tabb.on{background:var(--ton-bg);color:var(--ton-c);border-color:var(--ton-bg)}
+  .theme{position:relative;display:inline-block;width:76px;height:32px;flex-shrink:0;border:2px solid #1f2735;border-radius:999px;background:#FAF3E3;color:#1f2735;font-size:.72rem;font-weight:700;box-shadow:0 3px 0 #1f2735}
+  .theme .knob{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#1f2735;transition:transform .25s,background .25s}
+  .theme .tl{position:absolute;top:50%;transform:translateY(-50%)}.tl-d{right:10px}.tl-l{left:9px}
+  [data-theme=light] .theme .knob{transform:translateX(44px);background:#F29A2E;border:2px solid #1f2735}
+  [data-theme=light] .tl-d,:root:not([data-theme=light]) .tl-l{display:none}
   .hdr{background:#6B2748;box-shadow:0 4px 0 #F6C453,0 8px 0 #3FA9A3;position:relative}
   .ticket{transition:transform .15s}.ticket:hover{transform:translateY(-3px) rotate(-.4deg)}
-  #track{background:linear-gradient(to top,#1a2030 0 18px,transparent 18px)}
-  #track::before{content:"";position:absolute;left:0;right:0;bottom:10px;height:3px;background:#aab2c0}
-  #track::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,#4a5468 0 10px,transparent 10px 24px)}
+  #track{background:linear-gradient(to top,var(--strip) 0 18px,transparent 18px)}
+  #track::before{content:"";position:absolute;left:0;right:0;bottom:10px;height:3px;background:var(--rail)}
+  #track::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,var(--slp) 0 10px,transparent 10px 24px)}
   #track svg{position:absolute;bottom:9px;left:0;width:360px;overflow:visible;animation:drive 24s linear infinite}
   .wh{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
   .arrive svg{width:100%;height:auto;display:block}.arrive{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1) both}
   .rise{animation:rise .4s both}
   .arrive svg{overflow:visible}
-  .smoke{fill:#d3d9e4;opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 8s ease-out infinite}
+  .smoke{fill:var(--smoke);opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 8s ease-out infinite}
   @keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.4)}6%{opacity:.85}38%{opacity:0;transform:translate(-34px,-64px) scale(2.4)}100%{opacity:0;transform:translate(-34px,-64px) scale(2.4)}}
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes drive{from{transform:translateX(-380px)}to{transform:translateX(100vw)}}
   @keyframes arrive{from{transform:translateX(-60vw);opacity:0}to{transform:none;opacity:1}}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+  @media (prefers-reduced-motion:reduce){.ticket,.btn,.btn-p,.btn-o,.btn-d{transition:none!important}.rise{animation:none!important}}
 </style>
 </head>
 <body class="font-sans">

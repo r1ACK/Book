@@ -42,6 +42,12 @@ const fmt = d => d ? new Date(d).toLocaleDateString('th-TH', { day: 'numeric', m
 const today = () => new Date().toISOString().slice(0, 10);
 const addDays = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
 
+function toggleTheme() {
+  const t = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem('lib_theme', t); } catch (e) {}
+}
+const themeBtn = () => `<button onclick="toggleTheme()" class="theme" aria-label="สลับธีมมืด/สว่าง" title="สลับธีม"><span class="knob"></span><span class="tl tl-d">มืด</span><span class="tl tl-l">สว่าง</span></button>`;
 function toast(m, err) {
   const t = $('#toast');
   t.textContent = m; t.className = `fixed bottom-16 left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2 text-sm font-semibold text-white ${err ? 'bg-pink !text-ink border-2 border-ink' : 'bg-ink'}`;
@@ -55,7 +61,8 @@ function authView() {
   const reg = mode === 'register';
   $('#app').innerHTML = `
   <div class="flex min-h-screen flex-col items-center justify-center gap-6 p-4 pb-44">
-    <div class="w-full max-w-2xl"><div class="arrive w-[26rem] max-w-[92%]">${TRAIN()}</div><div class="-mt-1 h-[3px] bg-white/50"></div></div>
+    <div class="fixed right-4 top-4 z-20">${themeBtn()}</div>
+    <div class="w-full max-w-2xl"><div class="arrive w-[26rem] max-w-[92%]">${TRAIN()}</div><div class="rail-line -mt-1 h-[3px]"></div></div>
     <form onsubmit="submitAuth(event)" class="ticket auth w-full max-w-2xl bg-paper">
       <div class="flex-1 space-y-3 p-6">
         <span class="sign inline-block">ห้องสมุดออนไลน์</span>
@@ -106,18 +113,18 @@ function render() {
     <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3">
       <span class="sign">ห้องสมุดออนไลน์</span>
       <div class="flex items-center gap-3 text-sm"><span class="hidden sm:inline">${esc(user.name)}${admin ? ' (ผู้ดูแล)' : ''}</span>
-      <button onclick="logout()" class="btn-o text-ink">ออกจากระบบ</button></div>
+      ${themeBtn()}<button onclick="logout()" class="btn-o text-ink">ออกจากระบบ</button></div>
     </div>
   </header>
   <nav class="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 pt-4">
-    ${tabs.map(([k, t]) => `<button onclick="tab='${k}';render()" class="whitespace-nowrap rounded border-2 px-4 py-1.5 text-sm font-bold ${tab === k ? 'border-paper bg-paper text-ink' : 'border-paper/40 text-paper/80 hover:bg-paper/10'}">${t}</button>`).join('')}
+    ${tabs.map(([k, t]) => `<button onclick="tab='${k}';render()" class="tabb whitespace-nowrap rounded border-2 px-4 py-1.5 text-sm font-bold ${tab === k ? 'on' : ''}">${t}</button>`).join('')}
   </nav>
   <main id="content" class="mx-auto max-w-5xl p-4 pb-44"></main>`;
   view();
 }
 async function view() {
   const c = $('#content');
-  c.innerHTML = '<p class="py-10 text-center text-white/70">กำลังโหลด...</p>';
+  c.innerHTML = '<p class="py-10 text-center muted">กำลังโหลด...</p>';
   try { c.innerHTML = await views[tab](); if (tab === 'books') drawBooks(); }
   catch (e) { c.innerHTML = `<p class="rounded bg-red-50 p-4 text-red-700">${esc(e.message)}</p>`; }
 }
@@ -192,7 +199,7 @@ function drawBooks() {
           ? `<button class="btn-o !px-2 !py-1" onclick="bookForm(${b.id})">แก้ไข</button><button class="btn-d !px-2 !py-1" onclick="delBook(${b.id})">ลบ</button>`
           : `<button class="btn-p !px-2" ${ok ? '' : 'disabled'} onclick="borrowForm(${b.id})">${ok ? 'ยืมเล่มนี้' : 'ไม่ว่าง'}</button>`}</div>
       </div></div>`;
-  }).join('') : '<p class="col-span-full py-10 text-center text-white/70">ไม่เจอเล่มที่ค้นหา ลองพิมพ์คำอื่นดู</p>';
+  }).join('') : '<p class="col-span-full py-10 text-center muted">ไม่เจอเล่มที่ค้นหา ลองพิมพ์คำอื่นดู</p>';
 }
 function borrowForm(id) {
   const b = books.find(x => x.id === id);
