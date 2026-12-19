@@ -48,16 +48,19 @@ function toggleTheme() {
   try { localStorage.setItem('lib_theme', t); } catch (e) {}
 }
 const themeBtn = () => `<button onclick="toggleTheme()" class="theme" aria-label="สลับธีมมืด/สว่าง" title="สลับธีม"><span class="knob"></span><span class="tl tl-d">มืด</span><span class="tl tl-l">สว่าง</span></button>`;
-// หน้าโหลดหลังเข้าสู่ระบบ: รถไฟแล่นผ่านจอประมาณ 5 วินาที พร้อมแถบโหลด
+// หน้าโหลดหลังเข้าสู่ระบบ: รถไฟแล่นผ่านจอ พร้อมแถบโหลด
+// ปรับเวลาที่เลขนี้ (หน่วยวินาที) ยิ่งน้อยยิ่งเร็ว
+const LOAD_SEC = 4;
 function trainGo() {
   const g = document.createElement('div');
   g.id = 'go';
+  g.style.setProperty('--T', LOAD_SEC + 's');
   g.innerHTML = `<div class="go-bg"><div class="go-rail"></div><p class="go-txt">กำลังโหลดห้องสมุด <b id="pct">0%</b></p><div class="go-bar"><i></i></div></div><div class="go-train">${TRAIN()}</div>`;
   document.body.appendChild(g);
   const t0 = Date.now() + 300, pct = g.querySelector('#pct');
-  const tick = setInterval(() => { pct.textContent = Math.round(Math.max(0, Math.min(1, (Date.now() - t0) / 5000)) * 100) + '%'; }, 100);
+  const tick = setInterval(() => { pct.textContent = Math.round(Math.max(0, Math.min(1, (Date.now() - t0) / (LOAD_SEC * 1000))) * 100) + '%'; }, 100);
   setTimeout(render, 350);
-  setTimeout(() => { clearInterval(tick); g.remove(); }, 5700);
+  setTimeout(() => { clearInterval(tick); g.remove(); }, LOAD_SEC * 1000 + 700);
 }
 function toast(m, err) {
   const t = $('#toast');
