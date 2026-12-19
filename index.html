@@ -29,15 +29,18 @@
   @media (max-width:640px){.ticket.auth::before,.ticket.auth::after{display:none}}
   .hdr{background:#6B2748;box-shadow:0 4px 0 #F6C453,0 8px 0 #3FA9A3;position:relative}
   .ticket{transition:transform .15s}.ticket:hover{transform:translateY(-3px) rotate(-.4deg)}
-  #track{background:#1a2030;border-top:1px solid #ffffff14}
+  #track{background:linear-gradient(to top,#1a2030 0 18px,transparent 18px)}
   #track::before{content:"";position:absolute;left:0;right:0;bottom:10px;height:3px;background:#aab2c0}
   #track::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8px;background:repeating-linear-gradient(90deg,#4a5468 0 10px,transparent 10px 24px)}
-  #track svg{position:absolute;bottom:11px;left:0;width:150px;animation:drive 26s linear infinite}
+  #track svg{position:absolute;bottom:9px;left:0;width:360px;overflow:visible;animation:drive 24s linear infinite}
   .wh{transform-box:fill-box;transform-origin:center;animation:spin .7s linear infinite}
   .arrive svg{width:100%;height:auto;display:block}.arrive{animation:arrive 1.1s cubic-bezier(.2,.8,.2,1) both}
   .rise{animation:rise .4s both}
+  .arrive svg{overflow:visible}
+  .smoke{fill:#d3d9e4;opacity:0;transform-box:fill-box;transform-origin:center;animation:puff 8s ease-out infinite}
+  @keyframes puff{0%{opacity:0;transform:translate(0,0) scale(.4)}6%{opacity:.85}38%{opacity:0;transform:translate(-34px,-64px) scale(2.4)}100%{opacity:0;transform:translate(-34px,-64px) scale(2.4)}}
   @keyframes spin{to{transform:rotate(360deg)}}
-  @keyframes drive{from{transform:translateX(-200px)}to{transform:translateX(100vw)}}
+  @keyframes drive{from{transform:translateX(-380px)}to{transform:translateX(100vw)}}
   @keyframes arrive{from{transform:translateX(-60vw);opacity:0}to{transform:none;opacity:1}}
   @keyframes rise{from{opacity:0;transform:translateY(10px)}}
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -45,7 +48,7 @@
 </head>
 <body class="font-sans">
 <div id="app"></div>
-<div id="track" class="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-12 overflow-hidden"></div>
+<div id="track" class="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-[150px] overflow-hidden"></div>
 <div id="modal" class="fixed inset-0 z-40 hidden items-center justify-center bg-ink/70 p-4"></div>
 <div id="toast" class="fixed bottom-16 left-1/2 z-50 hidden -translate-x-1/2 rounded px-4 py-2 text-sm text-white"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>

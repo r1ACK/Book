@@ -6,6 +6,7 @@ const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = s => document.querySelector(s);
 const wheel = x => `<g class="wh"><circle cx="${x}" cy="94" r="9" fill="#1f2735"/><circle cx="${x}" cy="94" r="6" fill="none" stroke="#F6C453" stroke-width="1.2"/><line x1="${x - 6}" y1="94" x2="${x + 6}" y2="94" stroke="#F6C453" stroke-width="1.4"/><line x1="${x}" y1="88" x2="${x}" y2="100" stroke="#F6C453" stroke-width="1.4"/><circle cx="${x}" cy="94" r="2" fill="#F6C453"/></g>`;
 const TRAIN = () => `<svg viewBox="0 0 460 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+${[0, 1, 2, 3].map(i => `<circle class="smoke" cx="345" cy="12" r="7" style="animation-delay:${i * .6}s"/>`).join('')}
 <!-- ตู้โดยสาร -->
 <rect x="0" y="30" width="150" height="56" rx="6" fill="#6B2748"/><rect x="0" y="26" width="150" height="7" rx="3" fill="#4d1c35"/>
 <rect x="0" y="62" width="150" height="6" fill="#F6C453"/><rect x="0" y="70" width="150" height="3" fill="#3FA9A3"/>
@@ -18,6 +19,7 @@ ${[0, 1, 2].map(i => `<rect x="${190 + i * 50}" y="19" width="30" height="6" rx=
 ${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${196 + i * 24}" y="40" width="14" height="14" rx="2" fill="#D9821C"/>`).join('')}
 <rect x="160" y="56" width="272" height="5" fill="#3FA9A3"/><rect x="160" y="62" width="272" height="3" fill="#F6C453"/>
 <text x="190" y="80" font-size="14" letter-spacing="3" fill="#1f2735" font-family="Special Elite">IT SPTC</text>
+<rect x="338" y="12" width="14" height="13" rx="2" fill="#5a6478"/><rect x="335" y="9" width="20" height="5" rx="2" fill="#8c96aa"/>
 <!-- ห้องคนขับ -->
 <rect x="364" y="14" width="72" height="10" rx="4" fill="#E08A1E"/><rect x="368" y="22" width="64" height="64" rx="8" fill="#F29A2E"/>
 <rect x="374" y="30" width="18" height="22" rx="3" fill="#222A3A"/><rect x="398" y="30" width="28" height="22" rx="4" fill="#222A3A"/>
@@ -52,7 +54,7 @@ function closeModal() { $('#modal').classList.replace('flex', 'hidden'); }
 function authView() {
   const reg = mode === 'register';
   $('#app').innerHTML = `
-  <div class="flex min-h-screen flex-col items-center justify-center gap-6 p-4 pb-16">
+  <div class="flex min-h-screen flex-col items-center justify-center gap-6 p-4 pb-44">
     <div class="w-full max-w-2xl"><div class="arrive w-[26rem] max-w-[92%]">${TRAIN()}</div><div class="-mt-1 h-[3px] bg-white/50"></div></div>
     <form onsubmit="submitAuth(event)" class="ticket auth w-full max-w-2xl bg-paper">
       <div class="flex-1 space-y-3 p-6">
@@ -110,7 +112,7 @@ function render() {
   <nav class="mx-auto flex max-w-5xl gap-2 overflow-x-auto px-4 pt-4">
     ${tabs.map(([k, t]) => `<button onclick="tab='${k}';render()" class="whitespace-nowrap rounded border-2 px-4 py-1.5 text-sm font-bold ${tab === k ? 'border-paper bg-paper text-ink' : 'border-paper/40 text-paper/80 hover:bg-paper/10'}">${t}</button>`).join('')}
   </nav>
-  <main id="content" class="mx-auto max-w-5xl p-4 pb-24"></main>`;
+  <main id="content" class="mx-auto max-w-5xl p-4 pb-44"></main>`;
   view();
 }
 async function view() {
