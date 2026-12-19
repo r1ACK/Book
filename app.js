@@ -50,7 +50,7 @@ function toggleTheme() {
 const themeBtn = () => `<button onclick="toggleTheme()" class="theme" aria-label="สลับธีมมืด/สว่าง" title="สลับธีม"><span class="knob"></span><span class="tl tl-d">มืด</span><span class="tl tl-l">สว่าง</span></button>`;
 // หน้าโหลดหลังเข้าสู่ระบบ: รถไฟแล่นผ่านจอ พร้อมแถบโหลด
 // ปรับเวลาที่เลขนี้ (หน่วยวินาที) ยิ่งน้อยยิ่งเร็ว
-const LOAD_SEC = 4;
+const LOAD_SEC = 3;
 function trainGo() {
   const g = document.createElement('div');
   g.id = 'go';
