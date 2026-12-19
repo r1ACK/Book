@@ -48,6 +48,15 @@ function toggleTheme() {
   try { localStorage.setItem('lib_theme', t); } catch (e) {}
 }
 const themeBtn = () => `<button onclick="toggleTheme()" class="theme" aria-label="สลับธีมมืด/สว่าง" title="สลับธีม"><span class="knob"></span><span class="tl tl-d">มืด</span><span class="tl tl-l">สว่าง</span></button>`;
+// ตอนเข้าสู่ระบบ: จอถูกคลุม รถไฟวิ่งผ่านและลากหน้าถัดไปออกมา
+function trainGo() {
+  const g = document.createElement('div');
+  g.id = 'go';
+  g.innerHTML = `<div class="go-bg"><div class="go-rail"></div><p class="go-txt">กำลังพาไปห้องสมุด</p></div><div class="go-train">${TRAIN()}</div>`;
+  document.body.appendChild(g);
+  setTimeout(render, 350);
+  setTimeout(() => g.remove(), 3100);
+}
 function toast(m, err) {
   const t = $('#toast');
   t.textContent = m; t.className = `fixed bottom-16 left-1/2 z-50 -translate-x-1/2 rounded-lg px-4 py-2 text-sm font-semibold text-white ${err ? 'bg-pink !text-ink border-2 border-ink' : 'bg-ink'}`;
@@ -97,7 +106,7 @@ async function submitAuth(e) {
     }
     if (!data || data.password_hash !== hash) return toast('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง', true);
     user = { id: data.id, name: data.full_name || 'ผู้ดูแลระบบ', role: who }; tab = 'books';
-    localStorage.setItem('lib_user', JSON.stringify(user)); render();
+    localStorage.setItem('lib_user', JSON.stringify(user)); trainGo();
   } catch (err) { toast(err.message, true); }
 }
 function logout() { localStorage.removeItem('lib_user'); user = null; mode = 'login'; render(); }

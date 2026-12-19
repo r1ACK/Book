@@ -30,6 +30,15 @@
   .lbl{display:block;margin-bottom:.2rem;font-size:.8rem;font-weight:700}
   .tag{display:inline-block;border:1.5px solid #1c2733;border-radius:3px;padding:0 .5rem;font-size:.72rem;font-weight:700}
   @media (max-width:640px){.ticket.auth::before,.ticket.auth::after{display:none}}
+  #go{--W:min(640px,85vw);position:fixed;inset:0;z-index:70}
+  #go .go-bg{position:absolute;inset:0;background:var(--bg);animation:fadein .35s ease-out both,reveal 2.4s cubic-bezier(.55,0,.35,1) .5s forwards}
+  #go .go-rail{position:absolute;left:0;right:0;top:calc(50% + var(--W)*49/460);height:3px;background:var(--rail)}
+  #go .go-txt{position:absolute;left:0;right:0;top:calc(50% + var(--W)*49/460 + 22px);text-align:center;color:var(--muted);font-weight:700;letter-spacing:.05em}
+  #go .go-train{position:absolute;left:0;top:calc(50% - var(--W)*54/460);width:var(--W);animation:go 2.4s cubic-bezier(.55,0,.35,1) .5s both}
+  #go .go-train svg{display:block;width:100%;height:auto;overflow:visible}
+  @keyframes fadein{from{opacity:0}}
+  @keyframes reveal{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 100vw)}}
+  @keyframes go{from{transform:translateX(-100%)}to{transform:translateX(100vw)}}
   .muted{color:var(--muted)}.rail-line{background:var(--rail)}
   .tabb{border-color:var(--tb);color:var(--tc);transition:background .15s}.tabb:hover{background:var(--tb)}
   .tabb.on{background:var(--ton-bg);color:var(--ton-c);border-color:var(--ton-bg)}
@@ -39,9 +48,6 @@
   [data-theme=light] .theme .knob{transform:translateX(44px);background:#F29A2E;border:2px solid #1f2735}
   [data-theme=light] .tl-d,:root:not([data-theme=light]) .tl-l{display:none}
   .hdr{background:#6B2748;box-shadow:0 4px 0 #F6C453,0 8px 0 #3FA9A3;position:relative}
-  .ticket{transition:transform .15s,box-shadow .15s}
-  .ticket:hover{transform:translateY(-4px);box-shadow:0 8px 0 var(--sh),0 0 0 3px #F29A2E}
-  .ticket:active{transform:translateY(0);box-shadow:0 2px 0 var(--sh),0 0 0 3px #F29A2E}
   .btn-p:hover:not(:disabled),.btn-o:hover:not(:disabled),.btn-d:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px);box-shadow:0 4px 0 #1f2735}
   .btn-o:hover:not(:disabled){background:#F6C453}
   button:focus-visible,a:focus-visible{outline:3px solid #F29A2E;outline-offset:2px}
